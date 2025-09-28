@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plateforme intelligente de configuration streaming - Optimisez votre setup avec des recommandations personnalisées">
+    
+    <title>StreamConfig - Configuration Streaming Intelligente</title>
+    
+    <!-- Preconnect pour optimiser le chargement des ressources externes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="styles/app.css">
+    
+    <!-- Manifest pour PWA -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Favicon et icônes -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    
+    <!-- Theme color pour mobile -->
+    <meta name="theme-color" content="#6366f1">
+    
+    <!-- Open Graph pour le partage social -->
+    <meta property="og:title" content="StreamConfig - Configuration Streaming">
+    <meta property="og:description" content="Optimisez votre setup streaming avec des recommandations personnalisées">
+    <meta property="og:type" content="website">
+    
+    <!-- Module JavaScript principal avec defer pour performance -->
+    <script type="module" src="js/app.js" defer></script>
+</head>
+<body>
+    <!-- Skip link pour accessibilité -->
+    <a href="#main" class="skip-link">Aller au contenu principal</a>
+    
+    <!-- Header principal -->
+    <header class="app-header" role="banner">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                        <circle cx="16" cy="16" r="14" fill="currentColor" opacity="0.1"/>
+                        <path d="M10 12v8l6-4z" fill="currentColor"/>
+                        <path d="M18 10v12l8-6z" fill="currentColor" opacity="0.7"/>
+                    </svg>
+                    <span class="logo-text">StreamConfig</span>
+                </div>
+                
+                <nav class="main-nav" role="navigation" aria-label="Navigation principale">
+                    <ul class="nav-list">
+                        <li><a href="#configurator" class="nav-link active">Configurateur</a></li>
+                        <li><a href="#guides" class="nav-link">Guides</a></li>
+                        <li><a href="#community" class="nav-link">Communauté</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <button class="theme-toggle" aria-label="Basculer le thème">
+                        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </button>
+                    <button class="btn btn-primary">Se connecter</button>
+                </div>
+                
+                <!-- Menu mobile -->
+                <button class="mobile-menu-toggle" aria-label="Menu" aria-expanded="false">
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Contenu principal -->
+    <main id="main" class="app-main" role="main">
+        <!-- Hero Section avec introduction -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 id="hero-title" class="hero-title">
+                        Configurez votre setup streaming
+                        <span class="hero-accent">comme un pro</span>
+                    </h1>
+                    <p class="hero-description">
+                        Des recommandations personnalisées et des configurations optimisées
+                        pour votre matériel et vos objectifs de streaming.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-large btn-primary" id="start-config">
+                            Commencer la configuration
+                            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M5 12h14m-7-7l7 7-7 7"/>
+                            </svg>
+                        </button>
+                        <button class="btn btn-large btn-secondary">
+                            Voir une démo
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Stats rapides -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">2,847</div>
+                        <div class="stat-label">Configurations créées</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">98%</div>
+                        <div class="stat-label">Taux de satisfaction</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">15min</div>
+                        <div class="stat-label">Temps moyen setup</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section du configurateur principal -->
+        <section id="configurator" class="configurator-section" aria-labelledby="config-title">
+            <div class="container">
+                <h2 id="config-title" class="section-title">Configuration de votre setup</h2>
+                
+                <!-- Progress indicator -->
+                <div class="progress-indicator" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="5">
+                    <div class="progress-steps">
+                        <div class="progress-step active" data-step="1">
+                            <div class="step-marker">1</div>
+                            <div class="step-label">Objectifs</div>
+                        </div>
+                        <div class="progress-step" data-step="2">
+                            <div class="step-marker">2</div>
+                            <div class="step-label">Matériel</div>
+                        </div>
+                        <div class="progress-step" data-step="3">
+                            <div class="step-marker">3</div>
+                            <div class="step-label">Analyse</div>
+                        </div>
+                        <div class="progress-step" data-step="4">
+                            <div class="step-marker">4</div>
+                            <div class="step-label">Recommandations</div>
+                        </div>
+                        <div class="progress-step" data-step="5">
+                            <div class="step-marker">5</div>
+                            <div class="step-label">Configuration</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 20%"></div>
+                    </div>
+                </div>
+                
+                <!-- Container pour les étapes du configurateur -->
+                <div class="configurator-content">
+                    <!-- Step 1: Objectifs -->
+                    <div class="config-step active" data-step="1">
+                        <h3 class="step-title">Quels sont vos objectifs de streaming ?</h3>
+                        <p class="step-description">
+                            Ces informations nous permettront de personnaliser nos recommandations
+                            selon vos besoins spécifiques.
+                        </p>
+                        
+                        <div class="objectives-grid">
+                            <label class="objective-card">
+                                <input type="radio" name="stream-type" value="gaming" class="sr-only">
+                                <div class="card-content">
+                                    <div class="card-icon">🎮</div>
+                                    <h4>Gaming</h4>
+                                    <p>Streaming de jeux vidéo avec capture de gameplay</p>
+                                </div>
+                            </label>
+                            
+                            <label class="objective-card">
+                                <input type="radio" name="stream-type" value="podcast" class="sr-only">
+                                <div class="card-content">
+                                    <div class="card-icon">🎙️</div>
+                                    <h4>Podcast / Talk</h4>
+                                    <p>Discussions, interviews, émissions en direct</p>
+                                </div>
+                            </label>
+                            
+                            <label class="objective-card">
+                                <input type="radio" name="stream-type" value="creative" class="sr-only">
+                                <div class="card-content">
+                                    <div class="card-icon">🎨</div>
+                                    <h4>Créatif</h4>
+                                    <p>Art, musique, création de contenu en direct</p>
+                                </div>
+                            </label>
+                            
+                            <label class="objective-card">
+                                <input type="radio" name="stream-type" value="education" class="sr-only">
+                                <div class="card-content">
+                                    <div class="card-icon">📚</div>
+                                    <h4>Éducation</h4>
+                                    <p>Cours, tutoriels, formations en ligne</p>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div class="additional-options">
+                            <h4>Informations complémentaires</h4>
+                            
+                            <div class="form-group">
+                                <label for="experience-level">Niveau d'expérience</label>
+                                <select id="experience-level" class="form-select">
+                                    <option value="beginner">Débutant - Je découvre le streaming</option>
+                                    <option value="intermediate">Intermédiaire - J'ai déjà streamé quelques fois</option>
+                                    <option value="advanced">Avancé - Je stream régulièrement</option>
+                                    <option value="expert">Expert - Je maîtrise les outils avancés</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="budget">Budget approximatif</label>
+                                <input type="range" id="budget" min="0" max="5000" step="100" value="500" class="form-range">
+                                <div class="range-labels">
+                                    <span>0€</span>
+                                    <span class="range-value">500€</span>
+                                    <span>5000€+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Scan du matériel (placeholder pour le Web Component) -->
+                    <div class="config-step" data-step="2">
+                        <h3 class="step-title">Analysons votre matériel actuel</h3>
+                        <p class="step-description">
+                            Nous allons détecter automatiquement certains composants et vous pourrez
+                            compléter les informations manquantes.
+                        </p>
+                        
+                        <!-- Le Web Component hardware-scanner sera inséré ici -->
+                        <div id="hardware-scanner-container"></div>
+                    </div>
+                    
+                    <!-- Steps 3-5 seront ajoutés dynamiquement -->
+                </div>
+                
+                <!-- Navigation entre étapes -->
+                <div class="step-navigation">
+                    <button class="btn btn-secondary" id="prev-step" disabled>
+                        Retour
+                    </button>
+                    <button class="btn btn-primary" id="next-step">
+                        Continuer
+                        <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M5 12h14m-7-7l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section des fonctionnalités -->
+        <section class="features-section" aria-labelledby="features-title">
+            <div class="container">
+                <h2 id="features-title" class="section-title">Tout ce dont vous avez besoin</h2>
+                
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M9 11l3 3L22 4"></path>
+                                <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+                            </svg>
+                        </div>
+                        <h3>Analyse intelligente</h3>
+                        <p>Notre IA analyse votre matériel et vos besoins pour des recommandations sur mesure.</p>
+                    </article>
+                    
+                    <article class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                        </div>
+                        <h3>Scripts automatisés</h3>
+                        <p>Génération de configurations OBS, scripts Python et automatisations personnalisées.</p>
+                    </article>
+                    
+                    <article class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 00-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 010 7.75"></path>
+                            </svg>
+                        </div>
+                        <h3>Communauté active</h3>
+                        <p>Partagez vos configurations et bénéficiez de l'expérience de milliers de streamers.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="app-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <svg class="logo-icon" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+                            <circle cx="16" cy="16" r="14" fill="currentColor" opacity="0.1"/>
+                            <path d="M10 12v8l6-4z" fill="currentColor"/>
+                            <path d="M18 10v12l8-6z" fill="currentColor" opacity="0.7"/>
+                        </svg>
+                        <span class="logo-text">StreamConfig</span>
+                    </div>
+                    <p class="footer-tagline">
+                        La plateforme intelligente pour optimiser votre setup streaming.
+                    </p>
+                </div>
+                
+                <nav class="footer-nav" aria-label="Navigation footer">
+                    <div class="footer-nav-section">
+                        <h3>Produit</h3>
+                        <ul>
+                            <li><a href="#features">Fonctionnalités</a></li>
+                            <li><a href="#pricing">Tarifs</a></li>
+                            <li><a href="#roadmap">Roadmap</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-nav-section">
+                        <h3>Ressources</h3>
+                        <ul>
+                            <li><a href="#guides">Guides</a></li>
+                            <li><a href="#api">API</a></li>
+                            <li><a href="#support">Support</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-nav-section">
+                        <h3>Communauté</h3>
+                        <ul>
+                            <li><a href="#discord">Discord</a></li>
+                            <li><a href="#forum">Forum</a></li>
+                            <li><a href="#contributors">Contributeurs</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 StreamConfig. Tous droits réservés.</p>
+                <div class="footer-links">
+                    <a href="#privacy">Confidentialité</a>
+                    <a href="#terms">Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Toast container pour les notifications -->
+    <div id="toast-container" class="toast-container" role="region" aria-live="polite" aria-label="Notifications"></div>
+    
+    <!-- Loading overlay -->
+    <div id="loading-overlay" class="loading-overlay" aria-hidden="true">
+        <div class="spinner" role="status">
+            <span class="sr-only">Chargement...</span>
+        </div>
+    </div>
+</body>
+</html>
